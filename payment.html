@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Boateng's Pizza</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="LOGO.JPG" alt="Boateng's Pizza Logo">
+    </div>
+  </header>
+
+  <section>
+    <h1>Confirm Payment</h1>
+    <div id="paymentDetails" style="text-align:center;"></div>
+    <button class="btn" onclick="completePayment()">Complete Payment</button>
+  </section>
+
+  <script>
+    const order = JSON.parse(localStorage.getItem("currentOrder"));
+    if(order){
+      document.getElementById('paymentDetails').innerHTML = `
+        <p><strong>Name:</strong> ${order.name}</p>
+        <p><strong>Pizza:</strong> ${order.pizza}</p>
+        <p><strong>Payment Method:</strong> ${order.payment}</p>
+        <p><strong>Amount:</strong> ${
+          order.pizza === "Margherita" ? "GHS 60" :
+          order.pizza === "Pepperoni" ? "GHS 75" :
+          order.pizza === "Chicken BBQ" ? "GHS 80" : "GHS 70"
+        }</p>
+      `;
+    }
+  </script>
+</body>
+</html>

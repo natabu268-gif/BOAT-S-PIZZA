@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order - Boateng's Pizza</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="LOGO.JPG" alt="Boateng's Pizza Logo">
+    </div>
+    <nav id="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="order.html">Order Now</a></li>
+        <li><a href="track.html">Track Order</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </header>
+
+  <section>
+    <h1>Track Your Order</h1>
+    <form onsubmit="event.preventDefault(); trackOrder();">
+      <label for="orderIdInput">Enter Order ID:</label>
+      <input type="text" id="orderIdInput" placeholder="e.g., ORD12345" required>
+      <button type="submit" class="btn">Track</button>
+    </form>
+    <div id="trackingResult"></div>
+  </section>
+
+  <footer>
+    <p>📞 0553338196 | 📧 js2661518@gmail.com</p>
+  </footer>
+</body>
+</html>
